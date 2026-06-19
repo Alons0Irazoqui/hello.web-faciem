@@ -144,20 +144,52 @@ body { -webkit-font-smoothing: antialiased; }
 
 /* ── Título principal — animación CSS pura, sin JS ── */
 
-/* Palabras "Tu mejor versión" — entran en cascada */
+/* Palabras "Tu mejor versión" — entran en cascada con shimmer dorado */
 .title-word {
   display: inline-block;
-  animation: titleWordIn 0.75s cubic-bezier(.16,1,.3,1) both;
+  animation: titleWordIn 0.75s cubic-bezier(.16,1,.3,1) both,
+             titleShimmer 5.5s ease-in-out 3.8s infinite;
+  background: linear-gradient(
+    105deg,
+    rgba(255,255,255,0.96) 0%,
+    rgba(248,228,228,0.92) 28%,
+    rgba(232,192,80,0.96)  44%,
+    rgba(201,168,76,1)     50%,
+    rgba(232,192,80,0.96)  56%,
+    rgba(248,228,228,0.92) 72%,
+    rgba(255,255,255,0.96) 100%
+  );
+  background-size: 250% 100%;
+  background-position: 200% center;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
-.title-word:nth-child(1) { animation-delay: 2.15s; }
-.title-word:nth-child(2) { animation-delay: 2.32s; }
-.title-word:nth-child(3) { animation-delay: 2.50s; }
+.title-word:nth-child(1) { animation-delay: 2.15s, 3.8s; }
+.title-word:nth-child(2) { animation-delay: 2.32s, 3.8s; }
+.title-word:nth-child(3) { animation-delay: 2.50s, 3.8s; }
 
-/* "comienza aquí." — entra desde la izquierda */
+/* "comienza aquí." — entra desde la izquierda con shimmer rosa-dorado */
 .title-line2 {
   display: inline-block;
   position: relative;
-  animation: titleLine2In 0.85s cubic-bezier(.16,1,.3,1) 2.72s both;
+  animation: titleLine2In 0.85s cubic-bezier(.16,1,.3,1) 2.72s both,
+             titleShimmer 5.5s ease-in-out 4.1s infinite;
+  background: linear-gradient(
+    105deg,
+    rgba(212,105,138,0.95) 0%,
+    rgba(242,196,196,0.92) 24%,
+    rgba(232,192,80,0.96)  40%,
+    rgba(201,168,76,1)     50%,
+    rgba(232,192,80,0.96)  60%,
+    rgba(242,196,196,0.92) 76%,
+    rgba(212,105,138,0.95) 100%
+  );
+  background-size: 250% 100%;
+  background-position: 200% center;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 /* Underline decorativo que se dibuja */
@@ -181,6 +213,12 @@ body { -webkit-font-smoothing: antialiased; }
 @keyframes titleUnderline {
   from { width: 0; }
   to   { width: 100%; }
+}
+/* Shimmer dorado que barre el título */
+@keyframes titleShimmer {
+  0%   { background-position: 200% center; }
+  40%  { background-position: -80% center; }
+  100% { background-position: -80% center; }
 }
 
 /* CTA shimmer */
@@ -319,15 +357,39 @@ body { -webkit-font-smoothing: antialiased; }
 .star:nth-child(3n+2)::before,
 .star:nth-child(3n+2)::after { background: #C4A0D4; }
 
-/* Animación: encender, brillar, apagar */
+/* Variantes de movimiento por posición */
+.star:nth-child(3n+2) { animation-name: starTwinkle2; }
+.star:nth-child(3n)   { animation-name: starTwinkle3; }
+
+/* Animación: aparece, se mueve y desvanece mientras flota */
 @keyframes starTwinkle {
-  0%         { opacity: 0;    transform: scale(.4) rotate(0deg); }
-  15%        { opacity: 1;    transform: scale(1.1) rotate(15deg); }
-  30%        { opacity: .85;  transform: scale(.95) rotate(0deg); }
-  50%        { opacity: 1;    transform: scale(1) rotate(-10deg); }
-  70%        { opacity: .6;   transform: scale(.9) rotate(5deg); }
-  85%        { opacity: 0;    transform: scale(.5) rotate(0deg); }
-  100%       { opacity: 0;    transform: scale(.4) rotate(0deg); }
+  0%   { opacity: 0;    transform: scale(.4)   rotate(0deg)   translate(0px,   0px); }
+  15%  { opacity: 1;    transform: scale(1.1)  rotate(15deg)  translate(6px,  -10px); }
+  30%  { opacity: .85;  transform: scale(.95)  rotate(0deg)   translate(-3px, -22px); }
+  50%  { opacity: 1;    transform: scale(1)    rotate(-10deg) translate(9px,  -34px); }
+  70%  { opacity: .6;   transform: scale(.9)   rotate(5deg)   translate(5px,  -48px); }
+  85%  { opacity: 0;    transform: scale(.5)   rotate(0deg)   translate(2px,  -58px); }
+  100% { opacity: 0;    transform: scale(.4)   rotate(0deg)   translate(0px,  -65px); }
+}
+/* Variante 2 — deriva hacia la izquierda */
+@keyframes starTwinkle2 {
+  0%   { opacity: 0;    transform: scale(.4)   rotate(0deg)   translate(0px,   0px); }
+  15%  { opacity: 1;    transform: scale(1.1)  rotate(-12deg) translate(-7px,  -8px); }
+  30%  { opacity: .9;   transform: scale(.95)  rotate(4deg)   translate(4px,  -20px); }
+  50%  { opacity: 1;    transform: scale(1)    rotate(-8deg)  translate(-6px, -33px); }
+  70%  { opacity: .55;  transform: scale(.9)   rotate(3deg)   translate(3px,  -47px); }
+  85%  { opacity: 0;    transform: scale(.5)   rotate(0deg)   translate(-1px, -58px); }
+  100% { opacity: 0;    transform: scale(.4)   rotate(0deg)   translate(0px,  -65px); }
+}
+/* Variante 3 — deriva más amplia y rotación opuesta */
+@keyframes starTwinkle3 {
+  0%   { opacity: 0;    transform: scale(.35)  rotate(0deg)   translate(0px,   0px); }
+  20%  { opacity: 1;    transform: scale(1.2)  rotate(20deg)  translate(11px,  -7px); }
+  40%  { opacity: .8;   transform: scale(.9)   rotate(-5deg)  translate(-2px, -19px); }
+  55%  { opacity: 1;    transform: scale(1.05) rotate(12deg)  translate(8px,  -30px); }
+  75%  { opacity: .45;  transform: scale(.85)  rotate(-8deg)  translate(4px,  -44px); }
+  90%  { opacity: 0;    transform: scale(.5)   rotate(0deg)   translate(1px,  -57px); }
+  100% { opacity: 0;    transform: scale(.35)  rotate(0deg)   translate(0px,  -64px); }
 }
 
 /* Grain hero */
@@ -698,9 +760,102 @@ footer::before {
    ============================================= */
 @media (prefers-reduced-motion: reduce) {
   .marquee-track, #whatsapp-float,
-  .h-accent-line, [data-reveal] {
+  .h-accent-line, [data-reveal],
+  .title-word, .title-line2, .star {
     animation: none !important;
     transition: none !important;
   }
+  .title-word, .title-line2 {
+    -webkit-text-fill-color: unset !important;
+    background: none !important;
+    color: inherit !important;
+  }
   [data-reveal] { opacity: 1 !important; transform: none !important; }
+}
+
+/* =============================================
+   ENTERPRISE REFINEMENTS — secciones oscuras
+   ============================================= */
+
+/* Separadores de sección — definen el ritmo visual */
+#servicios,
+#nosotras,
+#beneficios {
+  border-top: 1px solid rgba(242, 196, 196, 0.055);
+}
+
+/* Benefit cards en contexto oscuro */
+#beneficios .benefit-item {
+  transition:
+    opacity 0.75s var(--easeOut),
+    transform 0.75s var(--easeOut),
+    border-color 0.35s ease,
+    box-shadow  0.35s ease;
+}
+#beneficios .benefit-item:hover {
+  border-color: rgba(242, 196, 196, 0.20) !important;
+  box-shadow: 0 12px 48px rgba(0, 0, 0, 0.55),
+              0 0 0 1px rgba(242, 196, 196, 0.10);
+}
+
+/* Logistics items (horarios) — dark context */
+.logistics-item {
+  transition:
+    opacity 0.75s var(--easeOut),
+    transform 0.75s var(--easeOut),
+    border-color 0.35s ease,
+    background  0.35s ease;
+}
+.logistics-item:hover {
+  border-color: rgba(242, 196, 196, 0.20) !important;
+  background: rgba(242, 196, 196, 0.03) !important;
+}
+
+/* Nosotras / team cards hover */
+#nosotras .group:hover img {
+  transform: scale(1.04);
+}
+#nosotras .group img {
+  transition: transform 0.6s var(--easeOut);
+}
+
+/* Icono de servicio — anillo iluminado en hover */
+.service-card:hover .rounded-full {
+  box-shadow: 0 0 0 1px rgba(242, 196, 196, 0.22),
+              0 0 28px rgba(242, 196, 196, 0.10);
+  transition: box-shadow 0.4s ease;
+}
+
+/* Section label line — acento antes del chip */
+.section-header [class*="tracking-widest"] {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.section-header [class*="tracking-widest"]::before {
+  content: '';
+  display: inline-block;
+  width: 20px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.45;
+  flex-shrink: 0;
+}
+
+/* Proceso — número destacado */
+.process-step .text-5xl {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+}
+
+/* Contacto form — input focus enterprise */
+#contact-form input:focus,
+#contact-form select:focus,
+#contact-form textarea:focus {
+  outline: none;
+  border-color: rgba(242, 196, 196, 0.35) !important;
+  box-shadow: 0 0 0 3px rgba(242, 196, 196, 0.07),
+              0 0 24px rgba(242, 196, 196, 0.06);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
 }
