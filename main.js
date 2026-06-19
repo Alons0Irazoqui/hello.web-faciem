@@ -52,15 +52,9 @@ function animateHero() {
 
   anime.timeline({ easing: 'easeOutExpo' })
     .add({
-      targets: '.hero-bg-image img',
-      scale:    [1.1, 1.03],
-      duration: 2800,
-      easing:   'easeOutQuart',
-    }, 0)
-    .add({
       targets: '.hero-atmosphere',
       opacity: [0, 1],
-      duration: 1000,
+      duration: 1200,
       easing: 'easeOutQuart',
     }, 0)
     .add({
@@ -72,6 +66,58 @@ function animateHero() {
       easing:     'easeOutExpo',
     }, 150);
   /* El título (#h-title) usa CSS puro — no necesita JS */
+
+  /* Inicia typewriter después de que el badge y el h1 terminan */
+  setTimeout(startTypewriter, 1800);
+}
+
+
+/* ============================================
+   TYPEWRITER
+   ============================================ */
+function startTypewriter() {
+  const textEl   = document.getElementById('typewriter-text');
+  const cursor   = document.querySelector('.typewriter-cursor');
+  if (!textEl) return;
+
+  const phrases = [
+    'Depilación láser, extensiones de pestañas, faciales y modelado corporal.',
+    'Más de 500 mujeres en San Francisco del Rincón ya lo vivieron.',
+    'Reserva tu cita hoy — resultados visibles desde la primera sesión.'
+  ];
+
+  let phraseIdx = 0;
+  let charIdx   = 0;
+  let deleting  = false;
+  let speed     = 44;
+
+  if (cursor) cursor.classList.add('visible');
+
+  function tick() {
+    const current = phrases[phraseIdx];
+
+    if (!deleting) {
+      textEl.textContent = current.slice(0, charIdx + 1);
+      charIdx++;
+      speed = 44;
+      if (charIdx === current.length) {
+        speed    = 2600;
+        deleting = true;
+      }
+    } else {
+      textEl.textContent = current.slice(0, charIdx - 1);
+      charIdx--;
+      speed = 20;
+      if (charIdx === 0) {
+        deleting  = false;
+        phraseIdx = (phraseIdx + 1) % phrases.length;
+        speed     = 380;
+      }
+    }
+    setTimeout(tick, speed);
+  }
+
+  tick();
 }
 
 
@@ -122,24 +168,7 @@ function animateCounters() {
 })();
 
 
-/* ============================================
-   PARALLAX HERO (scroll)
-   ============================================ */
-(function () {
-  const img = document.querySelector('.hero-bg-image img');
-  if (!img) return;
-  let ticking = false;
-  window.addEventListener('scroll', () => {
-    if (ticking) return;
-    requestAnimationFrame(() => {
-      const y = window.scrollY;
-      if (y < window.innerHeight)
-        img.style.transform = `scale(1.04) translateY(${y * 0.12}px)`;
-      ticking = false;
-    });
-    ticking = true;
-  }, { passive: true });
-})();
+/* PARALLAX HERO (scroll) — eliminado: imagen fija */
 
 
 /* ============================================
@@ -248,4 +277,89 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
   window.addEventListener('scroll', () => {
     ind.style.opacity = Math.max(0, 1 - window.scrollY / 200);
   }, { passive: true });
+})();
+
+
+/* ============================================
+   SCROLL PROGRESS BAR
+   ============================================ */
+(function () {
+  const bar = document.getElementById('scroll-prog');
+  if (!bar) return;
+  const update = () => {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    if (max <= 0) return;
+    bar.style.width = Math.min((window.scrollY / max) * 100, 100) + '%';
+  };
+  window.addEventListener('scroll', update, { passive: true });
+  update();
+})();
+
+
+/* ============================================
+   CURSOR GLOW
+   ============================================ */
+(function () {
+  const glow = document.getElementById('cursor-glow');
+  if (!glow || window.matchMedia('(hover: none)').matches) return;
+  let mx = 0, my = 0, cx = -9999, cy = -9999;
+
+  document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; }, { passive: true });
+  document.addEventListener('mouseleave', () => { glow.style.opacity = '0'; });
+  document.addEventListener('mouseenter', () => { glow.style.opacity = '1'; });
+
+  (function lerpGlow() {
+    cx += (mx - cx) * 0.07;
+    cy += (my - cy) * 0.07;
+    glow.style.left = cx.toFixed(1) + 'px';
+    glow.style.top  = cy.toFixed(1) + 'px';
+    requestAnimationFrame(lerpGlow);
+  })();
+})();
+
+
+/* ============================================
+   MAGNETIC BUTTONS
+   ============================================ */
+(function () {
+  document.querySelectorAll('.btn-magnetic').forEach(btn => {
+    btn.addEventListener('mousemove', e => {
+      const r = btn.getBoundingClientRect();
+      const x = (e.clientX - r.left - r.width  / 2) * 0.16;
+      const y = (e.clientY - r.top  - r.height / 2) * 0.16;
+      btn.style.transform  = `translate(${x}px, ${y}px)`;
+      btn.style.transition = 'transform 0.12s ease';
+    });
+    btn.addEventListener('mouseleave', () => {
+      btn.style.transform  = '';
+      btn.style.transition = 'transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94)';
+    });
+  });
+})();
+
+
+/* ============================================
+   SERVICE CARD — radial mouse-glow
+   ============================================ */
+(function () {
+  document.querySelectorAll('.service-card').forEach(card => {
+    card.addEventListener('mousemove', e => {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', ((e.clientX - r.left) / r.width  * 100).toFixed(1) + '%');
+      card.style.setProperty('--my', ((e.clientY - r.top)  / r.height * 100).toFixed(1) + '%');
+    });
+  });
+})();
+
+
+/* ============================================
+   SECTION-LIGHT — logistics item hover transition
+   ============================================ */
+(function () {
+  const items = document.querySelectorAll('.section-light .logistics-item, .section-light .benefit-item');
+  items.forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      el.style.transition = 'box-shadow 0.3s ease, border-color 0.3s ease, transform 0.3s var(--easeOut)';
+    });
+  });
 })();

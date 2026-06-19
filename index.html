@@ -231,6 +231,10 @@
 
 <body class="bg-brand-darker text-white font-sans overflow-x-hidden" id="main-body">
 
+  <!-- Scroll progress bar + cursor glow -->
+  <div id="scroll-prog" aria-hidden="true"></div>
+  <div id="cursor-glow" aria-hidden="true"></div>
+
   <!-- ════════════════════════════════════════
        LOADER — autocontenido, sin dependencias
        ════════════════════════════════════════ -->
@@ -372,13 +376,13 @@
     <div class="hero-bg-image absolute inset-0 z-0">
       <!-- Foto real de la esteticista con el logo dorado Faciem en la pared -->
       <img
-        src="imagenes/Captura de pantalla 2026-06-17 205342.png"
+        src="imagenes/Captura de pantalla 2026-06-17 212807.png"
         alt="Studio Faciem — Esteticista profesional"
-        class="w-full h-full object-cover object-center scale-105"
+        class="w-full h-full object-cover object-center"
         id="hero-bg-img"
       />
-      <div class="absolute inset-0 bg-gradient-to-b from-black/80 via-black/65 to-black/85"></div>
-      <div class="absolute inset-0 opacity-15" style="background:radial-gradient(ellipse at 50% 40%,#F2C4C4 0%,transparent 65%);"></div>
+      <div class="absolute inset-0 bg-gradient-to-b from-black/60 via-black/25 to-black/72"></div>
+      <div class="absolute inset-0 opacity-20" style="background:radial-gradient(ellipse at 50% 40%,#F2C4C4 0%,transparent 65%);"></div>
     </div>
 
     <!-- Luces atmosféricas de marca -->
@@ -424,38 +428,41 @@
     </div>
 
     <!-- Contenido centrado -->
-    <div class="relative z-10 w-full max-w-4xl mx-auto px-5 sm:px-8 text-center pt-24 pb-16">
+    <div class="relative z-10 w-full max-w-3xl mx-auto px-5 sm:px-8 text-center pt-20 pb-16">
 
-      <div id="h-badge" class="hero-anim inline-flex items-center gap-3 mb-6 sm:mb-8 px-4 py-2 border border-brand-blush/40 bg-black/30 backdrop-blur-sm">
+      <div id="h-badge" class="hero-anim inline-flex items-center gap-3 mb-7 sm:mb-9 px-4 py-2 border border-brand-blush/35 bg-black/25 backdrop-blur-sm">
         <span class="w-1.5 h-1.5 rounded-full bg-brand-blush animate-pulse flex-shrink-0"></span>
         <span class="text-brand-blush text-xs tracking-widest uppercase">Studio Premium · San Francisco del Rincón, Gto.</span>
       </div>
 
-      <h1 id="h-title" class="font-serif text-4xl sm:text-6xl lg:text-7xl xl:text-8xl leading-[0.88] text-white mb-5 sm:mb-6">
+      <h1 id="h-title" class="font-serif text-5xl sm:text-7xl lg:text-8xl xl:text-9xl leading-[0.85] text-white mb-6 sm:mb-8">
         <span class="title-word">Tu</span>
         <span class="title-word"> mejor</span>
         <span class="title-word"> versión</span><br />
         <em class="text-brand-blush font-light title-line2">comienza aquí.</em>
       </h1>
 
-      <p id="h-sub" class="hero-anim text-white/70 text-base sm:text-lg leading-relaxed max-w-xl mx-auto mb-8 sm:mb-10 font-light">
-        Tratamientos faciales y corporales de alta tecnología. Piel radiante, figura definida y confianza renovada — todo en un solo lugar.
+      <!-- Párrafo con efecto máquina de escribir -->
+      <p id="h-typewriter" class="hero-anim text-white/58 text-sm sm:text-base tracking-wide leading-relaxed max-w-lg mx-auto mb-9 sm:mb-11 font-light min-h-[2.5rem] flex items-center justify-center">
+        <span id="typewriter-text"></span><span class="typewriter-cursor" aria-hidden="true"></span>
       </p>
 
-      <div id="h-ctas" class="hero-anim flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center items-center mb-10 sm:mb-14">
+      <!-- Dos CTAs -->
+      <div id="h-ctas" class="hero-anim flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center items-center mb-12 sm:mb-16">
         <a href="https://wa.me/524767284895?text=Hola%20Faciem%2C%20quiero%20agendar%20una%20cita" target="_blank"
-           class="cta-primary w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 bg-brand-blush text-black text-sm tracking-widest uppercase font-500 hover:bg-brand-blushL transition-all duration-300">
+           class="cta-primary btn-magnetic w-full sm:w-auto inline-flex items-center justify-center gap-3 px-9 py-4 bg-brand-blush text-black text-sm tracking-widest uppercase font-500 hover:bg-brand-blushL transition-all duration-300">
           <svg class="w-4 h-4 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
           Agendar mi Cita
         </a>
         <a href="#servicios"
-           class="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 border border-white/30 text-white/80 text-sm tracking-widest uppercase hover:border-brand-blush hover:text-brand-blush transition-all duration-300">
+           class="btn-magnetic w-full sm:w-auto inline-flex items-center justify-center gap-3 px-9 py-4 border border-white/25 text-white/75 text-sm tracking-widest uppercase hover:border-brand-blush hover:text-brand-blush transition-all duration-300">
           Ver Servicios
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 9l-7 7-7-7"/></svg>
         </a>
       </div>
 
-      <div id="h-metrics" class="hero-anim flex flex-wrap justify-center gap-8 sm:gap-14 pt-8 border-t border-white/15 max-w-lg mx-auto">
+      <!-- Métricas -->
+      <div id="h-metrics" class="hero-anim flex flex-wrap justify-center gap-8 sm:gap-14 pt-8 border-t border-white/10 max-w-lg mx-auto">
         <div class="text-center">
           <div class="metric-num font-serif text-3xl sm:text-4xl text-brand-blush" data-target="500" data-suffix="+">0+</div>
           <div class="text-white/40 text-xs tracking-widest uppercase mt-1">Clientas felices</div>
@@ -471,12 +478,54 @@
       </div>
     </div>
 
-    <div class="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-white/30">
+    <div class="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-white/25 z-10">
       <span class="text-xs tracking-widest uppercase hidden sm:block">Explorar</span>
-      <div class="scroll-indicator w-px h-10 bg-gradient-to-b from-brand-blush/60 to-transparent"></div>
+      <div class="scroll-indicator w-px h-10 bg-gradient-to-b from-brand-blush/50 to-transparent"></div>
     </div>
   </section>
 
+
+  <!-- MARQUEE RIBBON -->
+  <div class="marquee-ribbon py-3.5" aria-hidden="true">
+    <div class="marquee-track">
+      <div class="marquee-inner gap-8 px-8">
+        <span class="text-brand-blush/30 text-[10px] tracking-[0.45em] uppercase">Studio Premium</span>
+        <span class="w-1 h-1 rounded-full bg-brand-blush/25 flex-shrink-0"></span>
+        <span class="text-brand-blush/30 text-[10px] tracking-[0.45em] uppercase">Depilación Láser</span>
+        <span class="w-1 h-1 rounded-full bg-brand-blush/25 flex-shrink-0"></span>
+        <span class="text-brand-blush/30 text-[10px] tracking-[0.45em] uppercase">Extensiones de Pestañas</span>
+        <span class="w-1 h-1 rounded-full bg-brand-blush/25 flex-shrink-0"></span>
+        <span class="text-brand-blush/30 text-[10px] tracking-[0.45em] uppercase">EMSzero Sculpt</span>
+        <span class="w-1 h-1 rounded-full bg-brand-blush/25 flex-shrink-0"></span>
+        <span class="text-brand-blush/30 text-[10px] tracking-[0.45em] uppercase">Facial Hidratante</span>
+        <span class="w-1 h-1 rounded-full bg-brand-blush/25 flex-shrink-0"></span>
+        <span class="text-brand-blush/30 text-[10px] tracking-[0.45em] uppercase">Lipo sin Cirugía</span>
+        <span class="w-1 h-1 rounded-full bg-brand-blush/25 flex-shrink-0"></span>
+        <span class="text-brand-blush/30 text-[10px] tracking-[0.45em] uppercase">San Francisco del Rincón</span>
+        <span class="w-1 h-1 rounded-full bg-brand-blush/25 flex-shrink-0"></span>
+        <span class="text-brand-blush/30 text-[10px] tracking-[0.45em] uppercase">Faciem Studio</span>
+        <span class="w-1 h-1 rounded-full bg-brand-blush/25 flex-shrink-0"></span>
+      </div>
+      <div class="marquee-inner gap-8 px-8">
+        <span class="text-brand-blush/30 text-[10px] tracking-[0.45em] uppercase">Studio Premium</span>
+        <span class="w-1 h-1 rounded-full bg-brand-blush/25 flex-shrink-0"></span>
+        <span class="text-brand-blush/30 text-[10px] tracking-[0.45em] uppercase">Depilación Láser</span>
+        <span class="w-1 h-1 rounded-full bg-brand-blush/25 flex-shrink-0"></span>
+        <span class="text-brand-blush/30 text-[10px] tracking-[0.45em] uppercase">Extensiones de Pestañas</span>
+        <span class="w-1 h-1 rounded-full bg-brand-blush/25 flex-shrink-0"></span>
+        <span class="text-brand-blush/30 text-[10px] tracking-[0.45em] uppercase">EMSzero Sculpt</span>
+        <span class="w-1 h-1 rounded-full bg-brand-blush/25 flex-shrink-0"></span>
+        <span class="text-brand-blush/30 text-[10px] tracking-[0.45em] uppercase">Facial Hidratante</span>
+        <span class="w-1 h-1 rounded-full bg-brand-blush/25 flex-shrink-0"></span>
+        <span class="text-brand-blush/30 text-[10px] tracking-[0.45em] uppercase">Lipo sin Cirugía</span>
+        <span class="w-1 h-1 rounded-full bg-brand-blush/25 flex-shrink-0"></span>
+        <span class="text-brand-blush/30 text-[10px] tracking-[0.45em] uppercase">San Francisco del Rincón</span>
+        <span class="w-1 h-1 rounded-full bg-brand-blush/25 flex-shrink-0"></span>
+        <span class="text-brand-blush/30 text-[10px] tracking-[0.45em] uppercase">Faciem Studio</span>
+        <span class="w-1 h-1 rounded-full bg-brand-blush/25 flex-shrink-0"></span>
+      </div>
+    </div>
+  </div>
 
   <!-- ============================================================
        SERVICIOS
@@ -588,7 +637,7 @@
         <article class="service-card group relative overflow-hidden border border-brand-blush/30 bg-brand-blush/5 transition-all duration-500 hover:border-brand-blush/60">
           <div class="absolute top-4 right-4 z-10 bg-brand-blush text-black text-xs px-3 py-1 tracking-widest uppercase">Nuevo</div>
           <div class="service-img h-48 overflow-hidden relative">
-            <img src="https://images.pexels.com/photos/3985360/pexels-photo-3985360.jpeg?auto=compress&cs=tinysrgb&w=800"
+            <img src="imagenes/lipo.jpg"
                  alt="Lipo sin Cirugía Faciem"
                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
             <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent"></div>
@@ -677,7 +726,7 @@
   <!-- ============================================================
        NOSOTRAS — Fotos reales del equipo
   ============================================================ -->
-  <section id="nosotras" class="py-24 lg:py-36 relative overflow-hidden" style="background:linear-gradient(135deg,#111 0%,#1a1218 50%,#111 100%)">
+  <section id="nosotras" class="py-24 lg:py-36 relative overflow-hidden section-light">
     <div class="max-w-7xl mx-auto px-5 lg:px-10">
 
       <div class="section-header text-center mb-16">
@@ -697,9 +746,9 @@
             <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
           </div>
           <div class="p-6">
-            <h3 class="font-serif text-xl text-white mb-1">Especialista en Estética Facial</h3>
-            <p class="text-brand-blush text-xs tracking-widest uppercase mb-3">Tratamientos faciales · Limpieza · Antiedad</p>
-            <p class="text-white/50 text-sm leading-relaxed">Experta en tratamientos faciales personalizados y técnicas de rejuvenecimiento. Formación continua en las últimas tendencias de skincare.</p>
+            <h3 class="font-serif text-xl text-white mb-1">Especialista en Aplicación de Pestañas</h3>
+            <p class="text-brand-blush text-xs tracking-widest uppercase mb-3">Extensiones · Volumen · Diseño personalizado</p>
+            <p class="text-white/50 text-sm leading-relaxed">Experta en aplicación de extensiones de pestañas clásicas, híbridas y volumen ruso. Técnica precisa y materiales de alta calidad para una mirada impactante y duradera.</p>
           </div>
         </div>
 
@@ -820,7 +869,7 @@
   <!-- ============================================================
        BENEFICIOS
   ============================================================ -->
-  <section id="beneficios" class="py-24 lg:py-36 relative overflow-hidden" style="background:linear-gradient(135deg,#111 0%,#1a1218 50%,#111 100%)">
+  <section id="beneficios" class="py-24 lg:py-36 relative overflow-hidden section-light section-blush-tint">
     <div class="max-w-7xl mx-auto px-5 lg:px-10">
 
       <div class="section-header grid lg:grid-cols-2 gap-10 mb-16 items-end">
@@ -964,7 +1013,7 @@
   <!-- ============================================================
        HORARIOS
   ============================================================ -->
-  <section class="py-24 lg:py-36 bg-brand-darker">
+  <section class="py-24 lg:py-36 section-light section-cream">
     <div class="max-w-7xl mx-auto px-5 lg:px-10">
       <div class="section-header text-center mb-14">
         <span class="text-brand-blush text-xs tracking-widest uppercase mb-3 block">Visítanos</span>

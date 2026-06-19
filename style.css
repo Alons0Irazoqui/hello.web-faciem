@@ -61,7 +61,7 @@ body { -webkit-font-smoothing: antialiased; }
 
 .hero-section { min-height: 100svh; }
 
-.hero-bg-image img { transition: transform 14s ease-out; }
+.hero-bg-image img { transition: none; }
 
 /* Luces atmosféricas hero */
 .hero-atmosphere {
@@ -373,4 +373,334 @@ body { -webkit-font-smoothing: antialiased; }
     opacity:1 !important; transform:none !important;
   }
   #page-loader { display:none; }
+}
+
+/* =============================================
+   SCROLL PROGRESS BAR
+   ============================================= */
+#scroll-prog {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  width: 0%;
+  background: linear-gradient(90deg, var(--blush) 0%, var(--rose) 45%, var(--purple) 100%);
+  z-index: 99999;
+  pointer-events: none;
+  box-shadow: 0 0 12px rgba(242,196,196,0.55);
+  transition: width 0.08s linear;
+}
+
+/* =============================================
+   CURSOR GLOW — desktop pointer devices only
+   ============================================= */
+#cursor-glow {
+  position: fixed;
+  width: 520px; height: 520px;
+  border-radius: 50%;
+  background: radial-gradient(circle at center,
+    rgba(242,196,196,0.06) 0%,
+    rgba(155,95,165,0.03) 45%,
+    transparent 70%);
+  pointer-events: none;
+  z-index: 9000;
+  transform: translate(-50%, -50%);
+  top: -9999px; left: -9999px;
+  mix-blend-mode: screen;
+  will-change: left, top;
+  transition: opacity 0.4s ease;
+}
+@media (hover: none), (max-width: 1024px) {
+  #cursor-glow { display: none; }
+}
+
+/* =============================================
+   MARQUEE RIBBON
+   ============================================= */
+.marquee-ribbon {
+  background: #05050a;
+  border-top: 1px solid rgba(242,196,196,0.07);
+  border-bottom: 1px solid rgba(242,196,196,0.07);
+  overflow: hidden;
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeRoll 42s linear infinite;
+  will-change: transform;
+}
+.marquee-inner {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+.marquee-ribbon:hover .marquee-track {
+  animation-play-state: paused;
+}
+@keyframes marqueeRoll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* =============================================
+   HERO — bottom fade into marquee
+   ============================================= */
+.hero-section::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 160px;
+  background: linear-gradient(to top, #05050a 0%, transparent 100%);
+  z-index: 5;
+  pointer-events: none;
+}
+
+/* =============================================
+   TYPEWRITER CURSOR
+   ============================================= */
+.typewriter-cursor {
+  display: inline-block;
+  width: 2px;
+  height: 0.85em;
+  background: var(--blush);
+  margin-left: 2px;
+  vertical-align: text-bottom;
+  border-radius: 1px;
+  animation: cursorBlink 0.85s step-end infinite;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.typewriter-cursor.visible { opacity: 1; }
+@keyframes cursorBlink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
+/* =============================================
+   HERO CHIPS — service pills
+   ============================================= */
+.hero-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 16px;
+  border: 1px solid rgba(242, 196, 196, 0.14);
+  font-family: 'Jost', 'Helvetica Neue', sans-serif;
+  font-size: 0.58rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.38);
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  transition: border-color 0.3s ease, color 0.3s ease, background 0.3s ease;
+  cursor: default;
+  white-space: nowrap;
+}
+.hero-chip:hover {
+  border-color: rgba(242, 196, 196, 0.32);
+  color: rgba(242, 196, 196, 0.80);
+  background: rgba(242, 196, 196, 0.05);
+}
+
+/* Leyenda hero — línea separadora */
+#h-legend { gap-x: 1rem; }
+
+/* Animated hero accent line after title loads */
+.h-accent-line {
+  display: block;
+  height: 1px;
+  width: 0;
+  background: linear-gradient(90deg, var(--blush), var(--purple), transparent);
+  margin: 0 auto 0 0;
+  animation: accentLineGrow 1s var(--easeOut) 3.5s forwards;
+}
+@keyframes accentLineGrow {
+  from { width: 0; opacity: 0; }
+  to   { width: 180px; opacity: 1; }
+}
+
+/* Badge glow */
+#h-badge {
+  box-shadow: 0 0 0 1px rgba(242,196,196,0.10),
+              0 4px 30px rgba(0,0,0,0.45),
+              0 0 40px rgba(242,196,196,0.04);
+}
+
+/* =============================================
+   SECTION LIGHT — cream / blush sections
+   ============================================= */
+.section-light              { background: #F8F3F0; }
+.section-light.section-blush-tint { background: #FEF1EE; }
+.section-light.section-cream      { background: #FAFAF8; }
+
+/* All text-white* → warm dark */
+.section-light [class*="text-white"] {
+  color: rgba(28, 16, 16, 0.78) !important;
+}
+/* All border-white* → subtle dark */
+.section-light [class*="border-white"] {
+  border-color: rgba(28, 16, 16, 0.09) !important;
+}
+/* Dark bg overrides */
+.section-light [class*="bg-brand-dark"] {
+  background-color: rgba(0, 0, 0, 0.03) !important;
+}
+
+/* Brand accent text in light context — deeper rose for legibility */
+.section-light [class*="text-brand-blush"] {
+  color: var(--rose) !important;
+}
+.section-light h2 em,
+.section-light h3 em {
+  color: var(--rose) !important;
+}
+
+/* Cards lift off light background */
+.section-light .benefit-item {
+  background: rgba(255, 255, 255, 0.88) !important;
+  box-shadow: 0 2px 28px rgba(0, 0, 0, 0.055);
+  transition: opacity 0.75s var(--easeOut), transform 0.75s var(--easeOut),
+              box-shadow 0.35s ease, border-color 0.35s ease !important;
+}
+.section-light .benefit-item:hover {
+  box-shadow: 0 10px 48px rgba(0, 0, 0, 0.10),
+              0 0 0 1px rgba(212,105,138,0.18) !important;
+}
+.section-light .logistics-item {
+  background: rgba(255, 255, 255, 0.92) !important;
+  box-shadow: 0 2px 28px rgba(0, 0, 0, 0.055);
+  transition: opacity 0.75s var(--easeOut), transform 0.75s var(--easeOut),
+              box-shadow 0.35s ease, border-color 0.35s ease !important;
+}
+.section-light .logistics-item:hover {
+  box-shadow: 0 10px 48px rgba(0, 0, 0, 0.10) !important;
+}
+
+/* Icon containers in light sections */
+.section-light [class*="border-brand-blush/30"],
+.section-light [class*="border-brand-blush\\/30"] {
+  border-color: rgba(212,105,138,0.30) !important;
+}
+
+/* =============================================
+   SECTION HEADER — underline draw on reveal
+   ============================================= */
+.section-header.in-view em.font-light {
+  position: relative;
+}
+.section-header.in-view em.font-light::after {
+  content: '';
+  position: absolute;
+  bottom: -3px; left: 0;
+  width: 0; height: 1px;
+  background: linear-gradient(90deg, var(--blush), transparent);
+  animation: sectionUnderlineDraw 1.1s var(--easeOut) 0.5s forwards;
+}
+@keyframes sectionUnderlineDraw {
+  from { width: 0; }
+  to   { width: 100%; }
+}
+
+/* =============================================
+   SERVICE CARD — radial mouse glow
+   ============================================= */
+.service-card::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(
+    circle at var(--mx, 50%) var(--my, 50%),
+    rgba(242,196,196,0.07) 0%,
+    transparent 60%
+  );
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  z-index: 0;
+  pointer-events: none;
+}
+.service-card:hover::before { opacity: 1; }
+.service-card > * { position: relative; z-index: 1; }
+
+/* =============================================
+   MAGNETIC BUTTON
+   ============================================= */
+.btn-magnetic {
+  will-change: transform;
+}
+
+/* =============================================
+   PROCESS STEPS — connector line on desktop
+   ============================================= */
+@media (min-width: 1024px) {
+  .process-steps { position: relative; }
+  .process-steps::before {
+    content: '';
+    position: absolute;
+    top: 63px;
+    left: calc(12.5% + 28px);
+    right: calc(12.5% + 28px);
+    height: 1px;
+    background: linear-gradient(90deg,
+      transparent 0%,
+      rgba(242,196,196,0.18) 15%,
+      rgba(242,196,196,0.18) 85%,
+      transparent 100%);
+    z-index: 0;
+  }
+  .process-step { position: relative; z-index: 1; }
+}
+
+/* =============================================
+   VISUAL HIGHLIGHT — extra depth layers
+   ============================================= */
+.visual-highlight::before {
+  content: '';
+  position: absolute; inset: 0; z-index: 2;
+  background:
+    radial-gradient(ellipse at 25% 65%, rgba(242,196,196,0.10) 0%, transparent 50%),
+    radial-gradient(ellipse at 75% 30%, rgba(155,95,165,0.08)  0%, transparent 50%);
+  pointer-events: none;
+}
+
+/* =============================================
+   WHATSAPP FLOAT — gentle float
+   ============================================= */
+#whatsapp-float { animation: waFloat 4s ease-in-out infinite; }
+@keyframes waFloat {
+  0%, 100% { transform: translateY(0);   }
+  50%       { transform: translateY(-7px); }
+}
+#whatsapp-float:hover { animation: none !important; }
+
+/* =============================================
+   FOOTER — rich dark gradient
+   ============================================= */
+footer {
+  background: linear-gradient(180deg, #060606 0%, #010101 100%) !important;
+  position: relative;
+}
+footer::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 8%; right: 8%;
+  height: 1px;
+  background: linear-gradient(90deg,
+    transparent, rgba(242,196,196,0.14), transparent);
+}
+
+/* =============================================
+   NAVBAR — scrolled state polish
+   ============================================= */
+#navbar.scrolled {
+  border-bottom: 1px solid rgba(242,196,196,0.05);
+}
+
+/* =============================================
+   REDUCED MOTION — extend to new elements
+   ============================================= */
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track, #whatsapp-float,
+  .h-accent-line, [data-reveal] {
+    animation: none !important;
+    transition: none !important;
+  }
+  [data-reveal] { opacity: 1 !important; transform: none !important; }
 }
